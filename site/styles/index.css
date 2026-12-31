@@ -1,0 +1,359 @@
+/* Fonts
+   04B_19 is only for the name •VIRANDI• STUDIO, Oxanium is for everything else.
+   04B_19 is drawn on a grid of 14 steps per em, so it is sharp at 14px, 28px, 42px, 56px, 70px...
+   It has no "•", so that one is added below: the "." of 04B_19, raised to the middle of the letters. */
+
+@font-face {
+  font-family: "04B_19";
+  src: url("../fonts/04B_19__/04B_19__.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "04B_19";
+  unicode-range: U+2022;
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAEcAAoAAAAAAmQAAADWAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAoYNgE2AiQDBgsGAAQgBV0HIBvGARAuCmz3FA2TF+tYUMaF00vYUET817L1m/kXMiGrLT8aS3mswSi8vUJhs174t927IhvhAMOiYJd86jZAWH4RQhZPX+aoMYMOjq+UcG4B5hBoQIs8CvOUTTAiSYmP+V/0jGyh2L+hl2Aypt4c2ngHyAQ0dNzQRaBMUEqYbJ715vOZAGigEBQWgAKkenZGdwOC8LW9k/91ryf4PDcYZfgYB3QNhJtDGXjVBACQDBA0JaABAKA8ExBLBDQrS11qI/YO0zVHj15S5D8K4IpISEt4W359UwA=") format("woff2");
+}
+
+@font-face {
+  font-family: "Oxanium";
+  font-weight: 500;
+  src: url("../fonts/Oxanium/Oxanium-Medium.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Base */
+
+:root {
+  color-scheme: dark;
+  --bg: #101010;
+  --fg: #f5f5f2;
+  --ink: #0a0a0a;
+  --line: rgba(255, 255, 255, .13);
+  /* Vertical space is counted in this unit: 1px, less on low screens, so the page fits without scrolling */
+  --u: clamp(.5px, .105dvh, 1px);
+  /* The middle of the glow, always behind the ball */
+  --glow: 50% 32%;
+  /* Every rainbow on the page, the 3D logo included, takes its colors from here */
+  --rainbow: #ff2d55, #ff9500, #ffe600, #34e05a, #00d5ff, #3d6bff, #b63dff, #ff2d55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+  font: 500 15px/1.8 "Oxanium", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background */
+
+body::before,
+.grid-glow,
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  z-index: -3;
+  opacity: .14;
+  background: conic-gradient(at var(--glow), var(--rainbow));
+  mask:
+    radial-gradient(600px circle at var(--glow), #000, transparent 62%),
+    radial-gradient(900px circle at 50% 110%, #000, transparent 65%);
+}
+
+.grid-glow {
+  z-index: -2;
+  opacity: .14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+.noise {
+  z-index: -1;
+  opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* Layout: as high as the visible part of the screen. The ball takes the space that the texts leave. */
+
+.page {
+  --side: clamp(20px, 5vw, 76px);
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  /* The 3D scene runs on under the notch of a phone, the texts stay clear of it.
+     At least 18px at the bottom: the footer comes in from that much lower, without making the page scroll */
+  padding:
+    max(28 * var(--u), env(safe-area-inset-top))
+    max(var(--side), env(safe-area-inset-right))
+    max(18px, 22 * var(--u), env(safe-area-inset-bottom))
+    max(var(--side), env(safe-area-inset-left));
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: calc(24 * var(--u)) 0;
+}
+
+.hero {
+  width: min(100%, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Text */
+
+.brand {
+  font-family: "04B_19", "Oxanium", system-ui, sans-serif;
+  font-weight: normal;
+}
+
+header {
+  color: #dcdcd8;
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.2;
+  letter-spacing: .12em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+h1 {
+  margin: 0;
+  padding-left: calc(2em / 14); /* as much as the space after the last letter, so the letters are exactly in the middle */
+  font-size: 70px;
+  letter-spacing: calc(1em / 14); /* 1 step, on top of the 1 step the font already has */
+  line-height: 1;
+  /* A square outline that fits the letters of 04B_19 */
+  text-shadow:
+    3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink),
+    3px 3px var(--ink), -3px 3px var(--ink), 3px -3px var(--ink), -3px -3px var(--ink);
+}
+
+h1 span {
+  display: block;
+  color: var(--ink);
+  -webkit-text-stroke: 2px var(--fg);
+}
+
+.tagline {
+  max-width: 440px;
+  margin: calc(19 * var(--u)) auto 0;
+  color: #d0d0d0;
+  font-size: clamp(13px, 1.7vw, 15px);
+  letter-spacing: .015em;
+}
+
+/* Logo */
+
+.logo-stage {
+  flex: 1 0 110px;
+  max-height: min(56vw, 330px);
+  margin-bottom: calc(34 * var(--u));
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+.logo-wrap {
+  position: relative;
+  width: 78cqh;
+  transition: opacity .6s;
+}
+
+.logo-wrap::before,
+.logo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  z-index: -1;
+  border-radius: 50%;
+  background:
+    conic-gradient(transparent 20%, #fff 25%, transparent 25.5% 70%, #fff 75%, transparent 75.5%),
+    conic-gradient(var(--rainbow));
+  animation: spin 6s linear infinite;
+}
+
+.logo-wrap::before {
+  filter: blur(18px);
+  opacity: .6;
+}
+
+.logo-wrap::after {
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask: radial-gradient(closest-side, #000 calc(100% - 1px), transparent);
+}
+
+/* 3D scene: fills the page behind the text, with its ball where the flat logo is */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s;
+}
+
+.is-3d .scene {
+  opacity: 1;
+}
+
+.is-3d .logo-wrap,
+.is-3d .grid-glow {
+  opacity: 0;
+}
+
+/* The floor brings its own light: only the glow behind the ball stays */
+.is-3d body::before {
+  mask: radial-gradient(600px circle at var(--glow), #000, transparent 62%);
+}
+
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+
+/* Footer */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  padding-top: calc(18 * var(--u));
+  border-top: 1px solid var(--line);
+  color: #a5a5a5;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: .04em;
+}
+
+footer .brand {
+  margin-right: -3px; /* as much as the space after the last letter, so the letters are exactly in the middle */
+  font-size: 14px;
+  letter-spacing: 2px; /* wider than the title, because small letters run together */
+  word-spacing: -4px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+}
+
+.footer-links a {
+  color: #c6c6c6;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.footer-links a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Entrance */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: reveal .9s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.d1 { animation-delay: .12s; }
+.d2 { animation-delay: .25s; }
+.d3 { animation-delay: .4s; }
+.d4 { animation-delay: .55s; }
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+  .logo-stage {
+    max-height: min(66vw, 290px);
+  }
+
+  h1 {
+    font-size: 56px;
+  }
+}
+
+/* A phone lying on its side: the ball next to the texts */
+@media (max-height: 480px) and (min-aspect-ratio: 4/3) {
+  :root {
+    --glow: 27.5% 42%;
+  }
+
+  .hero {
+    display: grid;
+    grid-template: 1fr auto auto 1fr / 1fr 1fr;
+  }
+
+  .logo-stage {
+    grid-row: 1 / 5;
+    max-height: none;
+    margin: 0;
+  }
+
+  h1 {
+    grid-area: 2 / 2;
+    font-size: 56px;
+  }
+
+  .tagline {
+    grid-area: 3 / 2;
+  }
+
+  footer {
+    text-shadow: 0 0 5px var(--bg), 0 0 5px var(--bg); /* the ball is reflected behind it */
+  }
+}
+
+@media (max-width: 300px), (max-height: 310px) {
+  h1 {
+    font-size: 42px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none; /* fades in without moving */
+  }
+
+  /* Reduced, not removed: the logo outline keeps turning, at half speed like the 3D scene */
+  .logo-wrap::before,
+  .logo-wrap::after {
+    animation-duration: 12s;
+  }
+}
