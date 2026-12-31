@@ -1,1 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000">
+<title>Terms of Service | Ketentuan Layanan | •VIRANDI• STUDIO</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #ffffff;
+    --sheet: #ffffff;
+    --line: #e2e2e2;
+    --ink: #000000;
+    --text: #444444;
+    --stay: #000000;
+    --stay-soft: #f0f0f0;
+    --go: #ffffff;
+    --go-soft: #000000;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #161616;
+      --sheet: #202020;
+      --line: #393939;
+      --ink: #ffffff;
+      --text: #bdbdbd;
+      --stay: #ffffff;
+      --stay-soft: #393939;
+      --go: #000000;
+      --go-soft: #ffffff;
+    }
+  }
 
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 1.0625rem/1.7 system-ui, sans-serif; overflow-wrap: break-word; }
+  h1, h2, p, ul { margin: 0; }
+  h1, h2 { color: var(--ink); font-weight: 600; }
+  h1, h2 { line-height: 1.25; text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  a { color: var(--ink); text-underline-offset: .2em; }
+  .wrap { width: min(62rem, 100% - min(2.5rem, 12.5vw)); margin-inline: auto; }
+
+  /* One language at a time: English, or Indonesian when the link ends in #id. A browser without :has() shows both. */
+  body:has(#id:target, #id :target) #en,
+  body:not(:has(#id:target, #id :target)) #id { display: none; }
+
+  /* Top */
+  .hero, .contact { background: #000; color: #c8c8c8; }
+  .hero { padding-block: 1.25rem 9rem; }
+  .hero h1, .studio, .contact h2 { color: #fff; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+  .studio { font-size: .9375rem; font-weight: 600; }
+  .lang { display: flex; flex-wrap: wrap; border: 1px solid #ffffff59; border-radius: 2rem; font-size: .875rem; line-height: 1.5; }
+  .lang a { padding: .75rem; border-radius: 2rem; color: #fff; text-decoration: none; }
+  .lang a:hover { text-decoration: underline; }
+  .lang [aria-current] { background: #fff; color: #000; font-weight: 600; }
+  .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; margin-top: 3.5rem; }
+  h1 { font-size: min(clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem), 14vw); line-height: 1.1; letter-spacing: -.03em; }
+  .lead { max-width: 32rem; margin-top: 1rem; font-size: 1.25rem; line-height: 1.5; }
+
+  /* Summary: the 1px gap is the line between the two halves */
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1px; margin-top: -5.5rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--line); box-shadow: 0 1.5rem 3rem -1.5rem #00000059; overflow: hidden; }
+  .summary > div { padding: 1.75rem min(1.5rem, 7vw); background: var(--sheet); }
+  .summary h2 { font-size: 1.1875rem; }
+  .summary ul { display: grid; gap: .875rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+  .summary li { display: flex; align-items: center; gap: min(.875rem, 4vw); color: var(--ink); font-size: 1rem; line-height: 1.4; }
+  .summary p { margin-top: 1.25rem; }
+  .summary svg { flex: none; width: min(2.5rem, 12.5vw); aspect-ratio: 1; padding: min(.625rem, 3vw); border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .stay svg { background: var(--stay-soft); color: var(--stay); }
+  .go svg { background: var(--go-soft); color: var(--go); }
+
+  /* Policy */
+  .policy { padding-block: 3.5rem 4.5rem; }
+  .toc { display: none; }
+  .policy section { scroll-margin-top: 2.5rem; }
+  .policy section + section { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .policy h2 { font-size: 1.375rem; }
+  .policy section > * + * { margin-top: 1rem; }
+  .policy h2 + * { margin-top: .75rem; }
+  .policy p, .policy li { max-width: 39rem; }
+  .policy ul { padding-inline-start: 1.25rem; }
+  .policy li + li { margin-top: .375rem; }
+
+  /* Contact */
+  .contact { padding-block: 3.5rem; }
+  .contact .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.75rem 3rem; }
+  .contact .wrap > div { flex: 0 1 34rem; }
+  .contact h2 { margin-bottom: .75rem; font-size: 1.75rem; }
+  .mail { padding: .875rem 1.5rem; border-radius: .75rem; background: #fff; color: #000; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .mail:hover { text-decoration: underline; }
+
+  @media (min-width: 60em) {
+    .hero { padding-bottom: 10rem; }
+    .title { margin-top: 4.5rem; }
+    .summary > div { padding: 2.5rem; }
+    .policy { display: grid; grid-template-columns: 15rem minmax(0, 39rem); justify-content: space-between; padding-block: 5rem 6rem; }
+    .toc { display: grid; gap: .25rem; position: sticky; top: 2.5rem; align-self: start; padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--line); font-size: .9375rem; line-height: 1.4; }
+    .toc a { padding-block: .375rem; color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--ink); text-decoration: underline; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icons: Lucide, ISC License -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-write" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+  <symbol id="i-remove" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-cheat" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol>
+</svg>
+
+<main>
+
+<!-- English -->
+<article id="en">
+  <header class="hero">
+    <div class="wrap">
+      <div class="bar">
+        <span class="studio">•VIRANDI• STUDIO</span>
+        <nav class="lang" aria-label="Language">
+          <a href="#en" aria-current="true">English</a>
+          <a href="#id" hreflang="id" lang="id">Indonesia</a>
+        </nav>
+      </div>
+      <div class="title">
+        <div>
+          <h1>Terms of service</h1>
+          <p class="lead">Use our apps freely and fairly. What you add stays yours, and so do your legal rights.</p>
+        </div>
+        <p>Effective <time datetime="2026-12-30">December 30, 2026</time></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="summary">
+      <div class="stay">
+        <h2>You can</h2>
+        <ul role="list">
+          <li><svg aria-hidden="true"><use href="#i-install"/></svg>Use the app on your own devices</li>
+          <li><svg aria-hidden="true"><use href="#i-write"/></svg>Keep all rights to what you add</li>
+          <li><svg aria-hidden="true"><use href="#i-remove"/></svg>Stop at any time by uninstalling</li>
+        </ul>
+        <p>These terms do not reduce your rights as a consumer.</p>
+      </div>
+      <div class="go">
+        <h2>You may not</h2>
+        <ul role="list">
+          <li><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy or sell the app</li>
+          <li><svg aria-hidden="true"><use href="#i-code"/></svg>Change the app or take its code</li>
+          <li><svg aria-hidden="true"><use href="#i-cheat"/></svg>Cheat on leaderboards</li>
+          <li><svg aria-hidden="true"><use href="#i-ban"/></svg>Use the app to break the law</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="policy">
+      <nav class="toc" aria-label="On this page">
+        <a href="#apps">Apps these terms cover</a>
+        <a href="#agreement">Your agreement with us</a>
+        <a href="#use">Using our apps</a>
+        <a href="#rules">What you may not do</a>
+        <a href="#content">What you add</a>
+        <a href="#services">Ads and other services</a>
+        <a href="#purchases">Purchases and refunds</a>
+        <a href="#updates">Updates and availability</a>
+        <a href="#rights">Your consumer rights</a>
+        <a href="#responsibility">Our responsibility</a>
+        <a href="#ending">Ending these terms</a>
+        <a href="#law">Law and disputes</a>
+        <a href="#changes">Changes to these terms</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div>
+        <section id="apps">
+          <h2>Apps these terms cover</h2>
+          <p>These terms apply to each Android app that •VIRANDI• STUDIO (“we”) publishes on Google Play. If you came here from an app’s page on Google Play, they apply to that app.</p>
+        </section>
+        <section id="agreement">
+          <h2>Your agreement with us</h2>
+          <p>These terms are an agreement between you and us, not between you and Google. By using an app, you accept them. If you do not accept them, please do not use the app.</p>
+          <p>If you are too young to make a contract where you live, ask a parent or guardian to read and accept these terms for you.</p>
+          <p>Google’s <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a> apply to your use of Google Play itself.</p>
+        </section>
+        <section id="use">
+          <h2>Using our apps</h2>
+          <p>You may install and use our apps on devices you own or control. This right is personal: it is not exclusive, and you may not sell it or pass it on. Google Play features such as family sharing still work where they are available.</p>
+          <p>The apps, including their code, design, images, sounds and names, belong to us or to those who license them to us. Open-source parts keep their own licenses.</p>
+        </section>
+        <section id="rules">
+          <h2>What you may not do</h2>
+          <p>Unless the law or an open-source license allows it, you may not:</p>
+          <ul>
+            <li>copy, sell, rent or republish an app or parts of it</li>
+            <li>change an app, or try to extract its source code</li>
+            <li>get around an app’s security, ads or payments by tampering with the app</li>
+            <li>use cheats, bots or false scores in games and leaderboards</li>
+            <li>use an app to break the law or harm other people</li>
+          </ul>
+        </section>
+        <section id="content">
+          <h2>What you add</h2>
+          <p>What you write, record or save in an app stays yours. It is kept on your phone, and we cannot see it. You are responsible for having the right to use it.</p>
+          <p>Because we have no copy, we cannot restore it for you. Please back up anything important.</p>
+          <p>Our privacy policy, linked on each app’s Google Play page, explains how data is handled.</p>
+        </section>
+        <section id="services">
+          <h2>Ads and other services</h2>
+          <p>Some apps show ads from Google AdMob. Advertisers are responsible for their own ads, products and websites.</p>
+          <p>Some games use Google Play Games or are made with Unity. When you use Google’s services, <a href="https://policies.google.com/terms">Google’s terms</a> also apply.</p>
+        </section>
+        <section id="purchases">
+          <h2>Purchases and refunds</h2>
+          <p>If an app has a price or offers something to buy, you see the price before you pay. Payment goes through Google Play. A subscription, if offered, renews until you cancel it in Google Play.</p>
+          <p>You can request a refund <a href="https://support.google.com/googleplay/answer/2479637">through Google Play</a> or email us.</p>
+          <p>In the European Economic Area (EEA) and the United Kingdom (UK), you usually have 14 days to cancel an online purchase. For digital content, this right can end sooner if you asked to get the content at once and accepted that you would lose the right.</p>
+        </section>
+        <section id="updates">
+          <h2>Updates and availability</h2>
+          <p>We may update an app to fix problems, keep it safe, or add or change features. An older version may stop working properly if you do not update it.</p>
+          <p>We may also stop offering an app. This does not take away your legal rights for anything you paid for.</p>
+        </section>
+        <section id="rights">
+          <h2>Your consumer rights</h2>
+          <p>The law where you live may give you rights that a contract cannot remove. Nothing in these terms limits them.</p>
+          <p>For example, in the EEA and the UK, digital content must be as described and work as you can reasonably expect. If it does not, you may have the right to have it fixed, to a lower price or to a refund.</p>
+        </section>
+        <section id="responsibility">
+          <h2>Our responsibility</h2>
+          <p>We make our apps with care, but we cannot promise that they will always be available or free of errors. Do not rely on an app alone for medical, legal, financial or safety decisions.</p>
+          <p>As far as the law allows, we are not responsible for:</p>
+          <ul>
+            <li>loss that neither you nor we could reasonably expect</li>
+            <li>loss you could have avoided with reasonable care, such as by keeping a backup or installing an update</li>
+            <li>business loss, such as lost profit</li>
+            <li>problems caused by your device, your network or another company’s service</li>
+          </ul>
+          <p>We do not limit our responsibility for fraud, for death or injury caused by our negligence, or for anything else where the law does not allow a limit.</p>
+        </section>
+        <section id="ending">
+          <h2>Ending these terms</h2>
+          <p>You can end this agreement at any time by uninstalling the app. If you have a subscription, cancel it in Google Play as well, because uninstalling does not cancel it.</p>
+          <p>If you seriously break these terms, your right to use the app ends. Your legal rights up to that point remain.</p>
+        </section>
+        <section id="law">
+          <h2>Law and disputes</h2>
+          <p>If something goes wrong, please email us first so that we can try to solve it.</p>
+          <p>The law of Indonesia applies to these terms. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live, and you can bring a case in its courts where its law allows this.</p>
+          <p>If the English and Indonesian versions differ, the Indonesian version applies to users in Indonesia and the English version to everyone else. If one part of these terms is not valid, the rest still applies.</p>
+        </section>
+        <section id="changes">
+          <h2>Changes to these terms</h2>
+          <p>When our apps or the law change, we may update this page and its effective date. Changes apply from that date on, and do not reduce your rights for purchases you have already made. If you do not agree with a change, you can stop using the app.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Contact</h2>
+        <p>Email •VIRANDI• STUDIO with any question, problem or complaint about our apps or these terms. Our contact details are also on each app’s Google Play page.</p>
+      </div>
+      <a class="mail" href="mailto:yusuf.virandi@gmail.com">yusuf.virandi@gmail.com</a>
+    </div>
+  </section>
+</article>
+
+<!-- Bahasa Indonesia -->
+<article id="id" lang="id">
+  <header class="hero">
+    <div class="wrap">
+      <div class="bar">
+        <span class="studio">•VIRANDI• STUDIO</span>
+        <nav class="lang" aria-label="Bahasa">
+          <a href="#en" hreflang="en" lang="en">English</a>
+          <a href="#id" aria-current="true">Indonesia</a>
+        </nav>
+      </div>
+      <div class="title">
+        <div>
+          <h1>Ketentuan layanan</h1>
+          <p class="lead">Pakai aplikasi kami dengan bebas dan jujur. Yang Anda tambahkan tetap milik Anda, begitu juga hak hukum Anda.</p>
+        </div>
+        <p>Berlaku sejak <time datetime="2026-12-30">30 Desember 2026</time></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="summary">
+      <div class="stay">
+        <h2>Anda boleh</h2>
+        <ul role="list">
+          <li><svg aria-hidden="true"><use href="#i-install"/></svg>Memakai aplikasi di perangkat Anda sendiri</li>
+          <li><svg aria-hidden="true"><use href="#i-write"/></svg>Memiliki semua hak atas yang Anda tambahkan</li>
+          <li><svg aria-hidden="true"><use href="#i-remove"/></svg>Berhenti kapan saja dengan mencopot aplikasi</li>
+        </ul>
+        <p>Ketentuan ini tidak mengurangi hak Anda sebagai konsumen.</p>
+      </div>
+      <div class="go">
+        <h2>Anda tidak boleh</h2>
+        <ul role="list">
+          <li><svg aria-hidden="true"><use href="#i-copy"/></svg>Menyalin atau menjual aplikasi</li>
+          <li><svg aria-hidden="true"><use href="#i-code"/></svg>Mengubah aplikasi atau mengambil kodenya</li>
+          <li><svg aria-hidden="true"><use href="#i-cheat"/></svg>Berbuat curang di papan peringkat</li>
+          <li><svg aria-hidden="true"><use href="#i-ban"/></svg>Memakai aplikasi untuk melanggar hukum</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="policy">
+      <nav class="toc" aria-label="Di halaman ini">
+        <a href="#aplikasi">Aplikasi yang dicakup</a>
+        <a href="#perjanjian">Perjanjian Anda dengan kami</a>
+        <a href="#pemakaian">Memakai aplikasi kami</a>
+        <a href="#larangan">Yang tidak boleh dilakukan</a>
+        <a href="#konten">Yang Anda tambahkan</a>
+        <a href="#layanan">Iklan dan layanan lain</a>
+        <a href="#pembelian">Pembelian dan pengembalian dana</a>
+        <a href="#pembaruan">Pembaruan dan ketersediaan</a>
+        <a href="#hak">Hak Anda sebagai konsumen</a>
+        <a href="#tanggung-jawab">Tanggung jawab kami</a>
+        <a href="#berakhir">Berakhirnya ketentuan</a>
+        <a href="#hukum">Hukum dan sengketa</a>
+        <a href="#perubahan">Perubahan ketentuan</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div>
+        <section id="aplikasi">
+          <h2>Aplikasi yang dicakup</h2>
+          <p>Ketentuan ini berlaku untuk setiap aplikasi Android yang diterbitkan •VIRANDI• STUDIO (“kami”) di Google Play. Jika Anda membuka halaman ini dari halaman sebuah aplikasi di Google Play, ketentuan ini berlaku untuk aplikasi tersebut.</p>
+        </section>
+        <section id="perjanjian">
+          <h2>Perjanjian Anda dengan kami</h2>
+          <p>Ketentuan ini adalah perjanjian antara Anda dan kami, bukan antara Anda dan Google. Dengan memakai aplikasi, Anda menyetujuinya. Jika tidak setuju, mohon jangan memakai aplikasi.</p>
+          <p>Jika menurut hukum di tempat tinggal Anda usia Anda belum cukup untuk membuat perjanjian, minta orang tua atau wali membaca dan menyetujui ketentuan ini untuk Anda.</p>
+          <p><a href="https://play.google.com/about/play-terms/">Persyaratan Layanan Google Play</a> dari Google berlaku untuk pemakaian Google Play itu sendiri.</p>
+        </section>
+        <section id="pemakaian">
+          <h2>Memakai aplikasi kami</h2>
+          <p>Anda boleh memasang dan memakai aplikasi kami di perangkat yang Anda miliki atau kuasai. Hak ini bersifat pribadi: tidak eksklusif, dan tidak boleh dijual atau dialihkan. Fitur Google Play seperti berbagi dengan keluarga tetap dapat dipakai jika tersedia.</p>
+          <p>Aplikasi kami, termasuk kode, desain, gambar, suara, dan namanya, adalah milik kami atau pihak yang memberi kami lisensi. Bagian open source tetap mengikuti lisensinya masing-masing.</p>
+        </section>
+        <section id="larangan">
+          <h2>Yang tidak boleh dilakukan</h2>
+          <p>Kecuali diizinkan oleh hukum atau lisensi open source, Anda tidak boleh:</p>
+          <ul>
+            <li>menyalin, menjual, menyewakan, atau menerbitkan ulang aplikasi atau bagiannya</li>
+            <li>mengubah aplikasi, atau mencoba mengambil kode sumbernya</li>
+            <li>mengakali keamanan, iklan, atau pembayaran dengan mengutak-atik aplikasi</li>
+            <li>memakai cheat, bot, atau skor palsu di game dan papan peringkat</li>
+            <li>memakai aplikasi untuk melanggar hukum atau merugikan orang lain</li>
+          </ul>
+        </section>
+        <section id="konten">
+          <h2>Yang Anda tambahkan</h2>
+          <p>Yang Anda tulis, rekam, atau simpan di aplikasi tetap milik Anda. Semuanya disimpan di ponsel Anda, dan kami tidak dapat melihatnya. Anda bertanggung jawab memastikan bahwa Anda berhak memakainya.</p>
+          <p>Karena tidak memiliki salinannya, kami tidak dapat memulihkannya untuk Anda. Mohon cadangkan yang penting.</p>
+          <p>Kebijakan privasi kami, yang ditautkan di halaman Google Play setiap aplikasi, menjelaskan cara data ditangani.</p>
+        </section>
+        <section id="layanan">
+          <h2>Iklan dan layanan lain</h2>
+          <p>Sebagian aplikasi menampilkan iklan dari Google AdMob. Pengiklan bertanggung jawab atas iklan, produk, dan situsnya sendiri.</p>
+          <p>Sebagian game memakai Google Play Games atau dibuat dengan Unity. Saat Anda memakai layanan Google, <a href="https://policies.google.com/terms?hl=id">persyaratan Google</a> juga berlaku.</p>
+        </section>
+        <section id="pembelian">
+          <h2>Pembelian dan pengembalian dana</h2>
+          <p>Jika aplikasi berbayar atau menawarkan sesuatu untuk dibeli, Anda melihat harganya sebelum membayar. Pembayaran dilakukan melalui Google Play. Langganan, jika ada, diperpanjang sampai Anda membatalkannya di Google Play.</p>
+          <p>Anda dapat meminta pengembalian dana <a href="https://support.google.com/googleplay/answer/2479637?hl=id">melalui Google Play</a> atau mengirim email kepada kami.</p>
+          <p>Di Wilayah Ekonomi Eropa (EEA) dan Britania Raya (UK), Anda biasanya punya waktu 14 hari untuk membatalkan pembelian online. Untuk konten digital, hak ini dapat berakhir lebih cepat jika Anda meminta konten diberikan saat itu juga dan menyetujui bahwa hak tersebut hilang.</p>
+        </section>
+        <section id="pembaruan">
+          <h2>Pembaruan dan ketersediaan</h2>
+          <p>Kami dapat memperbarui aplikasi untuk memperbaiki masalah, menjaga keamanan, atau menambah dan mengubah fitur. Versi lama mungkin tidak lagi berfungsi dengan baik jika tidak diperbarui.</p>
+          <p>Kami juga dapat berhenti menyediakan suatu aplikasi. Hal ini tidak menghapus hak hukum Anda atas yang sudah Anda bayar.</p>
+        </section>
+        <section id="hak">
+          <h2>Hak Anda sebagai konsumen</h2>
+          <p>Hukum di tempat tinggal Anda mungkin memberi Anda hak yang tidak dapat dihapus oleh perjanjian. Tidak ada bagian dari ketentuan ini yang membatasinya.</p>
+          <p>Contohnya, di EEA dan UK, konten digital harus sesuai dengan deskripsinya dan berfungsi sebagaimana wajarnya. Jika tidak, Anda mungkin berhak atas perbaikan, pengurangan harga, atau pengembalian dana.</p>
+        </section>
+        <section id="tanggung-jawab">
+          <h2>Tanggung jawab kami</h2>
+          <p>Kami membuat aplikasi dengan cermat, tetapi tidak dapat menjanjikan bahwa aplikasi selalu tersedia atau bebas dari kesalahan. Jangan hanya mengandalkan aplikasi untuk keputusan medis, hukum, keuangan, atau keselamatan.</p>
+          <p>Sejauh diizinkan hukum, kami tidak bertanggung jawab atas:</p>
+          <ul>
+            <li>kerugian yang tidak dapat diperkirakan secara wajar oleh Anda maupun kami</li>
+            <li>kerugian yang dapat Anda hindari dengan kehati-hatian yang wajar, misalnya dengan membuat cadangan atau memasang pembaruan</li>
+            <li>kerugian usaha, seperti hilangnya keuntungan</li>
+            <li>masalah yang disebabkan oleh perangkat Anda, jaringan Anda, atau layanan perusahaan lain</li>
+          </ul>
+          <p>Kami tidak membatasi tanggung jawab kami atas penipuan, atas kematian atau cedera akibat kelalaian kami, atau atas hal lain yang menurut hukum tidak boleh dibatasi.</p>
+        </section>
+        <section id="berakhir">
+          <h2>Berakhirnya ketentuan</h2>
+          <p>Anda dapat mengakhiri perjanjian ini kapan saja dengan mencopot pemasangan aplikasi. Jika punya langganan, batalkan juga di Google Play, karena mencopot aplikasi tidak membatalkannya.</p>
+          <p>Jika Anda melakukan pelanggaran serius terhadap ketentuan ini, hak Anda untuk memakai aplikasi berakhir. Hak hukum Anda sampai saat itu tetap berlaku.</p>
+        </section>
+        <section id="hukum">
+          <h2>Hukum dan sengketa</h2>
+          <p>Jika ada masalah, mohon kirim email kepada kami lebih dulu agar kami dapat berusaha menyelesaikannya.</p>
+          <p>Hukum Indonesia berlaku untuk ketentuan ini. Jika Anda konsumen, Anda juga tetap dilindungi oleh hukum wajib di negara tempat tinggal Anda, dan dapat mengajukan perkara ke pengadilan di sana jika hukumnya mengizinkan.</p>
+          <p>Jika versi bahasa Inggris dan Indonesia berbeda, versi Indonesia berlaku untuk pengguna di Indonesia dan versi Inggris untuk pengguna lainnya. Jika satu bagian dari ketentuan ini tidak sah, bagian lainnya tetap berlaku.</p>
+        </section>
+        <section id="perubahan">
+          <h2>Perubahan ketentuan</h2>
+          <p>Jika aplikasi kami atau hukum berubah, kami dapat memperbarui halaman ini dan tanggal berlakunya. Perubahan berlaku sejak tanggal tersebut, dan tidak mengurangi hak Anda atas pembelian yang sudah dilakukan. Jika tidak setuju dengan perubahannya, Anda dapat berhenti memakai aplikasi.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section id="kontak" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Kontak</h2>
+        <p>Kirim email ke •VIRANDI• STUDIO untuk pertanyaan, masalah, atau keluhan tentang aplikasi kami atau ketentuan ini. Detail kontak kami juga ada di halaman Google Play setiap aplikasi.</p>
+      </div>
+      <a class="mail" href="mailto:yusuf.virandi@gmail.com">yusuf.virandi@gmail.com</a>
+    </div>
+  </section>
+</article>
+
+</main>
+<script>
+  // An Indonesian phone opens the Indonesian version at once
+  if (!location.hash && /^id\b/i.test(navigator.language)) location.replace('#id');
+</script>
+</body>
+</html>
