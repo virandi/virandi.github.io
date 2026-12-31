@@ -25,7 +25,7 @@ if (renderer) {
   );
 }
 
-// Copy of sites/images/•V•.png at twice its size. Its outline sits on a grid of 22.1px.
+// Copy of site/images/•V•.png at twice its size. Its outline sits on a grid of 22.1px.
 function drawLogo() {
   const paint = document.createElement('canvas').getContext('2d');
   const outline = new Path2D('M0 0 2 2 0 4 1 5 3 3 6 6 0 12-6 6-4 4 1 9 4 6 3 5 1 7-3 3ZM-4.5 9.5l1 1-1 1-1-1ZM4.5 9.5l1 1-1 1-1-1Z');
